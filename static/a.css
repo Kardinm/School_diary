@@ -1,0 +1,62 @@
+body { font-family: Arial; 
+       margin: 20px; 
+}
+
+nav { margin-bottom: 20px; 
+}
+
+nav a { margin-right: 15px; 
+    text-decoration: none; 
+    color: blue; 
+}
+
+table { border-collapse: collapse; 
+    width: 100%; 
+    margin-top: 10px; 
+}
+
+th, td { border: 1px solid #ddd; 
+    padding: 8px; 
+    text-align: left; 
+}
+
+th { background-color: #f2f2f2; 
+}
+
+form { margin: 10px 0; 
+    padding: 10px; 
+    background: #f9f9f9; 
+}
+
+input, select { margin: 5px; 
+    padding: 5px; 
+}
+
+button { padding: 5px 15px; 
+    background: blue; 
+    color: white; 
+    border: none; 
+    cursor: pointer; 
+}
+
+.delete { color: red; 
+    text-decoration: none; 
+}
+
+a { color: blue; 
+    text-decoration: none; 
+}
+
+.home { display: inline-block; 
+    padding: 10px 20px; 
+    background: gray; 
+    color: white; 
+    margin-bottom: 20px; 
+}
+
+.results { margin-top: 30px; 
+}
+
+.no-results { color: gray; 
+    font-style: italic; 
+}

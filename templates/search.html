@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+
+<html>
+
+    <head>
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='a.css') }}">
+        <title>Шкільний щоденник</title>
+
+    </head>
+
+    <body>
+        
+        <h2>Пошук розкладу та оцінок</h2>
+        
+        <a href="/" class="home">На головну</a>
+        
+        <nav>
+            <a href="/search?type=student">За учнем</a>
+            <a href="/search?type=class">За класом</a>
+            <a href="/search?type=teacher">За вчителем</a>
+        </nav>
+        
+        {% if search_type %}
+        <form method="GET" action="/search">
+
+            <input type="hidden" name="type" value="{{ search_type }}">
+            
+            <select name="day" required>
+                <option value="">День</option>
+                {% for d in days %}
+                <option value="{{ d }}">{{ d }}</option>
+                {% endfor %}
+            </select>
+            
+            {% if search_type == 'student' %}
+            <select name="id" required>
+                <option value="">Учень</option>
+                {% for student in students %}
+                <option value="{{ student.id }}">{{ student.name }} ({{ student.student_class.name }})</option>
+                {% endfor %}
+            </select>
+            {% endif %}
+            
+            {% if search_type == 'class' %}
+            <select name="id" required>
+                <option value="">Клас</option>
+                {% for class in classes %}
+                <option value="{{ class.id }}">{{ class.name }}</option>
+                {% endfor %}
+            </select>
+            {% endif %}
+            
+            {% if search_type == 'teacher' %}
+            <select name="id" required>
+                <option value="">Вчитель</option>
+                {% for teacher in teachers %}
+                <option value="{{ teacher.id }}">{{ teacher.name }} ({{ teacher.subject.name }})</option>
+                {% endfor %}
+            </select>
+            {% endif %}
+            
+            <button type="submit">Шукати</button>
+
+        </form>
+        {% endif %}
+        
+        {% if schedule_results %}
+        <h3>Розклад на {{ selected_day }} для {{ selected_name }}</h3>
+        <table>
+            <tr>
+                <th>Номер уроку</th>
+                <th>Предмет</th>
+                <th>Вчитель</th>
+                <th>Клас</th>
+            </tr>
+            {% for lesson in schedule_results %}
+            <tr>
+                <td>{{ lesson.lesson_number }}</td>
+                <td>{{ lesson.subject.name }}</td>
+                <td>{{ lesson.teacher.name }}</td>
+                <td>{{ lesson.class_group.name }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+        
+        {% if grades %}
+        <h3>Оцінки {{ selected_name }}</h3>
+        <table>
+            <tr>
+                <th>Дата</th>
+                <th>Предмет</th>
+                <th>Оцінка</th>
+            </tr>
+            {% for grade in grades %}
+            <tr>
+                <td>{{ grade.date }}</td>
+                <td>{{ grade.subject.name }}</td>
+                <td>{{ grade.grade }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+        
+        {% if search_type and not schedule_results and selected_day %}
+        <p>Немає результатів</p>
+        {% endif %}
+
+    </body>
+
+</html>

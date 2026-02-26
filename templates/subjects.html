@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+
+<html>
+
+    <head>
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='a.css') }}">
+        <title>Шкільний щоденник</title>
+
+    </head>
+
+    <body>
+
+        <h2>Предмети</h2>
+
+        <a href="/" class="home">На головну</a>
+
+        <form method="POST" action="/add_subject">
+
+            <input type="text" name="name" placeholder="Назва предмета" required>
+            <button type="submit">Додати предмет</button>
+
+        </form>
+
+        <table>
+
+            <tr>
+                <th>Назва</th>
+                <th>Дії</th>
+            </tr>
+
+            {% for subject in subjects %}
+            <tr>
+                <td>{{ subject.name }}</td>
+                <td><a href="/delete_subject/{{ subject.id }}" class="delete">Видалити</a></td>
+            </tr>
+            {% endfor %}
+            
+        </table>
+
+    </body>
+
+</html>

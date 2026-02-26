@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='a.css') }}">
+        <title>Шкільний щоденник</title>
+
+    </head>
+
+    <body>
+        <h2>Оцінки учнів</h2>
+
+        <a href="/" class="home">На головну</a>
+
+        <form method="POST" action="/add_grade">
+
+            <select name="student_id" required>
+                <option value="">Оберіть учня</option>
+                {% for student in students %}
+                <option value="{{ student.id }}">{{ student.name }} ({{ student.student_class.name }})</option>
+                {% endfor %}
+            </select>
+
+            <select name="subject_id" required>
+                <option value="">Оберіть предмет</option>
+                {% for subject in subjects %}
+                <option value="{{ subject.id }}">{{ subject.name }}</option>
+                {% endfor %}
+            </select>
+
+            <input type="number" name="grade" placeholder="Оцінка" min="1" max="12" required>
+            <input type="date" name="date" placeholder="Дата" required>
+            <button type="submit">Виставити оцінку</button>
+
+        </form>
+
+        <table>
+            <tr>
+                <th>Дата</th>
+                <th>Учень</th>
+                <th>Клас</th>
+                <th>Предмет</th>
+                <th>Оцінка</th>
+                <th>Дії</th>
+            </tr>
+            
+            {% for grade in grades %}
+            <tr>
+                <td>{{ grade.date }}</td>
+                <td>{{ grade.student.name }}</td>
+                <td>{{ grade.student.student_class.name }}</td>
+                <td>{{ grade.subject.name }}</td>
+                <td>{{ grade.grade }}</td>
+                <td><a href="/delete_grade/{{ grade.id }}" class="delete">Видалити</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </body>
+
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+
+<html>
+
+    <head>
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='a.css') }}">
+        <title>Шкільний щоденник</title>
+
+    </head>
+
+    <body>
+
+        <h2>Класи</h2>
+
+        <a href="/" class="home">На головну</a>
+
+        <form method="POST" action="/add_class">
+
+            <input type="text" name="name" placeholder="Назва класу" required>
+            <button type="submit">Додати клас</button>
+
+        </form>
+
+        <table>
+            <tr>
+                <th>Клас</th>
+                <th>Дії</th>
+            </tr>
+            
+            {% for class in classes %}
+            <tr>
+                <td>{{ class.name }}</td>
+                <td><a href="/delete_class/{{ class.id }}" class="delete">Видалити</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </body>
+
+</html>
